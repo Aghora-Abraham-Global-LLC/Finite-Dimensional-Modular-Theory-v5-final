@@ -57,40 +57,6 @@ The system connects finite-dimensional Tomita–Takesaki modular theory, Kubo–
    - Formatted monograph reader with mathematical equations and section search.
    - Line-numbered inspection of the raw source file `/Finite_Modular_V5.tex` with one-click copy and `.tex` download.
 
----
-
-## 🚀 Cloudflare Pages Deployment & GitHub Sync
-
-This repository is pre-configured for automated deployment to **Cloudflare Pages**.
-
-### Method 1: Cloudflare Git Sync (Recommended - Zero Configuration)
-
-1. Open your [Cloudflare Dashboard](https://dash.cloudflare.com/) and navigate to **Workers & Pages** > **Create application** > **Pages** > **Connect to Git**.
-2. Select this GitHub repository (`Finite-Dimensional-Modular-Theory-v5-final`).
-3. Set the build configuration:
-   - **Framework preset**: `Vite`
-   - **Build command**: `npm run build`
-   - **Build output directory**: `dist`
-   - **Root directory**: `/`
-4. Under **Environment variables**, set:
-   - `NODE_VERSION`: `22`
-5. Click **Save and Deploy**. Cloudflare will build the site and provide a custom `*.pages.dev` domain with automatic deployments on every `git push`.
-
-*Note: SPA client routing (`public/_redirects`) and security/caching headers (`public/_headers`) are already included and active automatically.*
-
----
-
-### Method 2: GitHub Actions Automated Deployment
-
-A production-ready GitHub Actions workflow is provided at `.github/workflows/deploy.yml`.
-
-1. In your GitHub repository, go to **Settings** > **Secrets and variables** > **Actions**.
-2. Add the following repository secrets:
-   - `CLOUDFLARE_API_TOKEN`: Your Cloudflare API Token (with *Cloudflare Pages: Edit* permissions).
-   - `CLOUDFLARE_ACCOUNT_ID`: Your Cloudflare Account ID (found on your Cloudflare dashboard overview).
-3. Push to `main` or trigger manually from the **Actions** tab. The action will run linting, build the distribution bundle, and publish directly to Cloudflare Pages via Wrangler.
-
----
 
 ## 💻 Local Development
 
